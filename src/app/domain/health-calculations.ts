@@ -28,6 +28,7 @@ export function classifyBmi(value: number): 'Underweight' | 'Normal' | 'Overweig
 }
 
 export function inchesToCentimeters(inches: number): number { return Number(inches) * 2.54; }
+export function inchesToFeet(inches: number): number { return Number(inches) / 12; }
 export function centimetersToInches(centimeters: number): number { return Number(centimeters) / 2.54; }
 export function poundsToKilograms(pounds: number): number { return Number(pounds) / 2.205; }
 export function kilogramsToPounds(kilograms: number): number { return Number(kilograms) * 2.205; }
@@ -40,7 +41,7 @@ export function displayWeight(weightPounds: number, isUsMeasure: boolean): numbe
 }
 export function formatHeight(heightInches: number, isUsMeasure: boolean, convert = true): string {
   if (!isUsMeasure) return `${convert ? Math.round(inchesToCentimeters(heightInches)) : heightInches} cm.`;
-  const feet = Math.floor(heightInches / 12);
+  const feet = Math.floor(inchesToFeet(heightInches));
   const inches = heightInches - feet * 12;
   let result = feet > 0 ? `${feet} ft. ` : '';
   if (inches >= 1) result += `${Math.floor(inches)} in.`;

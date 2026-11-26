@@ -24,4 +24,4 @@ Exclus : backend, stockage distant, déploiement et modification des formules ou
 
 ## Vérifications et limites
 
-MIGRATION.md consigne le build réussi, 24 tests réussis sur 3 fichiers et les contrôles non exécutés : déploiement, recette métier et compatibilité multi-navigateur. Toute amélioration ultérieure doit recevoir un nouvel identifiant et un périmètre autonome.
+MIGRATION.md consigne le build réussi, 83 tests réussis sur 3 fichiers et les contrôles non exécutés : déploiement, recette métier et compatibilité multi-navigateur. Toute amélioration ultérieure doit recevoir un nouvel identifiant et un périmètre autonome.

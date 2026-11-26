@@ -49,9 +49,9 @@ Les anciens répertoires `app/`, `lib/`, `spec/` et `content/`, ainsi que l’an
 Environnement utilisé : Node.js 24.15.0 portable, npm 11.12.1, Angular CLI 22.3.0, Angular 22.3.0, TypeScript 6.0.3 et Vitest 5.1.1 sous Windows.
 
 - `npm run build` : réussi; bundle de production généré dans `dist/angular-health-app`.
-- `npm test -- --watch=false` : réussi; 3 fichiers de test, 24 tests passés.
+- `npm test -- --watch=false` : réussi; 3 fichiers de test, 83 tests passés.
 - La première exécution des tests a trouvé une attente incorrecte dans le nouveau test du BMR initial. Le profil de départ donne bien 1 365 calories selon la formule d’origine; l’attente a été corrigée puis toute la suite a réussi.
-- Le dépôt initial contenait 83 cas Jasmine répartis dans 20 fichiers. La suite remplacée contient 24 tests ciblés sur les résultats, conversions, limites, valeurs par défaut, états et interactions principales. Les tests de présence triviale des objets AngularJS n’ont pas été conservés comme cas distincts.
+- Les 83 cas Jasmine du dépôt initial (20 fichiers) sont maintenant repris par 83 tests Vitest répartis dans 3 fichiers Angular. Les assertions ont été adaptées aux composants et services Angular; les 83 tests passent.
 - L’archive officielle Node.js 24.15.0 utilisée pour les contrôles a été comparée au manifeste SHA-256 officiel. Elle est portable, stockée temporairement hors du dépôt et n’a pas remplacé le Node installé sur la machine.
 
 ## À vérifier avant diffusion

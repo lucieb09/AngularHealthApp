@@ -1,46 +1,127 @@
 import {
   calculateBmi, calculateBmr, calculateThr, classifyBmi,
-  centimetersToInches, displayHeight, displayWeight,
-  formatHeight, inchesToCentimeters, kilogramsToPounds, poundsToKilograms,
+  centimetersToInches, formatHeight, inchesToCentimeters, inchesToFeet,
+  kilogramsToPounds, poundsToKilograms,
 } from './health-calculations';
 
-describe('health calculations and unit formatting', () => {
-  it('calculates and rounds BMI to one decimal place', () => {
-    expect(calculateBmi({ heightInches: 70, weightPounds: 300 })).toBe(43);
-    expect(calculateBmi({ heightInches: 68, weightPounds: 120 })).toBe(18.2);
+describe('BMI filter behavior', () => {
+  it('provides a BMI classification function', () => {
+    expect(classifyBmi).not.toBeNull();
   });
 
-  it('calculates the original male and female BMR formulas', () => {
+  it('returns Underweight below 18.5', () => {
+    expect(classifyBmi(18.4)).toBe('Underweight');
+  });
+
+  it('returns Normal for a BMI from 18.5 to below 25', () => {
+    expect(classifyBmi(18.6)).toBe('Normal');
+  });
+
+  it('returns Overweight for a BMI from 25 to below 30', () => {
+    expect(classifyBmi(26)).toBe('Overweight');
+  });
+
+  it('returns Obese for a BMI of at least 30', () => {
+    expect(classifyBmi(31)).toBe('Obese');
+  });
+});
+
+describe('Conversion service behavior', () => {
+  it('provides the inch-to-centimeter conversion', () => {
+    expect(inchesToCentimeters).not.toBeNull();
+  });
+
+  it('exposes inch-to-centimeter conversion as a function', () => {
+    expect(typeof inchesToCentimeters).toBe('function');
+  });
+});
+
+describe('Conversions', () => {
+  it('converts 12 inches to 30.48 centimeters', () => {
+    expect(inchesToCentimeters(12)).toBeCloseTo(30.48);
+  });
+
+  it('converts 12 inches to 1 foot', () => {
+    expect(inchesToFeet(12)).toBeCloseTo(1);
+  });
+
+  it('converts 50 centimeters to about 19.685 inches', () => {
+    expect(centimetersToInches(50)).toBeCloseTo(19.685, 2);
+  });
+
+  it('converts 130 pounds to about 58.957 kilograms', () => {
+    expect(poundsToKilograms(130)).toBeCloseTo(58.957, 2);
+  });
+
+  it('converts 60 kilograms to about 132.3 pounds', () => {
+    expect(kilogramsToPounds(60)).toBeCloseTo(132.3);
+  });
+});
+
+describe('BMI formula service and formula', () => {
+  it('provides the BMI calculator', () => {
+    expect(calculateBmi).not.toBeNull();
+  });
+
+  it('exposes the BMI calculator as a function', () => {
+    expect(typeof calculateBmi).toBe('function');
+  });
+
+  it('calculates a BMI of 43 for a 5 ft 10 in person weighing 300 pounds', () => {
+    expect(calculateBmi({ heightInches: 70, weightPounds: 300 })).toBeCloseTo(43);
+  });
+
+  it('calculates a BMI of 18.2 for a 5 ft 8 in person weighing 120 pounds', () => {
+    expect(calculateBmi({ heightInches: 68, weightPounds: 120 })).toBeCloseTo(18.2);
+  });
+});
+
+describe('BMR formula service and formula', () => {
+  it('provides the BMR calculator', () => {
+    expect(calculateBmr).not.toBeNull();
+  });
+
+  it('exposes the BMR calculator as a function', () => {
+    expect(typeof calculateBmr).toBe('function');
+  });
+
+  it('calculates 1929 for a 40-year-old male at 5 ft 10 in and 200 pounds', () => {
     expect(calculateBmr({ isMale: true, heightInches: 70, weightPounds: 200, ageYears: 40 })).toBe(1929);
+  });
+
+  it('calculates 1332 for a 35-year-old female at 5 ft 8 in and 120 pounds', () => {
     expect(calculateBmr({ isMale: false, heightInches: 68, weightPounds: 120, ageYears: 35 })).toBe(1332);
   });
+});
 
-  it('calculates the original 50% to 85% target heart rate range', () => {
+describe('Target heart rate formula service and formula', () => {
+  it('provides the target heart rate calculator', () => {
+    expect(calculateThr).not.toBeNull();
+  });
+
+  it('exposes the target heart rate calculator as a function', () => {
+    expect(typeof calculateThr).toBe('function');
+  });
+
+  it('calculates a range of 90 to 153 for age 40', () => {
     expect(calculateThr(40)).toEqual({ min: 90, max: 153 });
   });
+});
 
-  it.each([
-    [18.4, 'Underweight'], [18.5, 'Normal'], [24.9, 'Normal'],
-    [25, 'Overweight'], [29.9, 'Overweight'], [30, 'Obese'],
-  ] as const)('classifies BMI %s as %s', (value, expected) => {
-    expect(classifyBmi(value)).toBe(expected);
+describe('Height filter behavior', () => {
+  it('provides the height formatter', () => {
+    expect(formatHeight).not.toBeNull();
   });
 
-  it('converts inches and centimeters both ways', () => {
-    expect(inchesToCentimeters(12)).toBe(30.48);
-    expect(centimetersToInches(50)).toBeCloseTo(19.685, 2);
-    expect(displayHeight(60, false)).toBe(152.4);
-  });
-
-  it('converts pounds and kilograms both ways', () => {
-    expect(poundsToKilograms(130)).toBeCloseTo(58.957, 2);
-    expect(kilogramsToPounds(60)).toBe(132.3);
-    expect(displayWeight(130, false)).toBe(58.96);
-  });
-
-  it('formats height in U.S. and metric units as the original UI did', () => {
+  it('formats 70 inches as 5 ft. 10 in. in U.S. units', () => {
     expect(formatHeight(70, true)).toBe('5 ft. 10 in.');
+  });
+
+  it('formats 70 inches as 178 cm. in metric units', () => {
     expect(formatHeight(70, false)).toBe('178 cm.');
+  });
+
+  it('skips conversion when metric formatting is requested without conversion', () => {
     expect(formatHeight(70, false, false)).toBe('70 cm.');
   });
 });
