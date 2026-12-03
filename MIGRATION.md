@@ -67,3 +67,14 @@ Environnement utilisé : Node.js 24.15.0 portable, npm 11.12.1, Angular CLI 22.3
 - Cycle de versions et support Angular : https://angular.dev/reference/releases
 - Mise à niveau AngularJS et approche hybride `ngUpgrade` : https://angular.dev/api/upgrade/static/UpgradeModule
 - Guide d’installation Node.js 24.15.0 : https://nodejs.org/en/download/archive/v24.15.0
+
+## Découpage documentaire par domaine
+
+Le portage AngularJS 1.2.9 vers Angular 22.3.0 est déjà réalisé; les fiches du kit sont donc des archives de référence, pas des tâches ouvertes. Pour rendre le découpage explicite, le kit classe les responsabilités dans cet ordre :
+
+1. `src/app/domain` — calculs et conversions; fiche `01-health-calculations`, tests `health-calculations.spec.ts`.
+2. `src/app/services` — profil, unités et validation d'état; fiche `02-health-state-service`, tests `health-state.service.spec.ts`.
+3. `src/app/app.ts`, `app.html`, `app.css` — interface et liaison aux calculs/état; fiche `03-health-interface`, tests `app.spec.ts`.
+4. Application complète — consolidation des contrôles; fiche `04-final-validation`.
+
+Les consignes racine, la rétrodocumentation et le cahier de tests se trouvent dans `AGENTS.md`, `docs/retro-documentation.md` et `docs/test-plan.md`. Cette mise en place documentaire ne réexécute pas la migration et ne revendique aucun nouveau résultat de build ou de test. Le suivi de consommation de tokens et les schémas Mermaid sont hors de ce périmètre et n'ont pas été modifiés.

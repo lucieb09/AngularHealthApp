@@ -1,19 +1,29 @@
-application: AngularHealthApp
-repository: lucieb09/AngularHealthApp
+# Configuration de migration — AngularHealthApp
+application: "AngularHealthApp"
+repository: "lucieb09/AngularHealthApp"
 source:
-  technology: AngularJS
-  version: 1.2.9
+  technology: "AngularJS"
+  version: "1.2.9"
 target:
-  technology: Angular
-  version: 22.3.0
-runtime:
-  node: "22.22.3+ en 22.x ou 24.15.0+ en 24.x"
-  npm: "11.x"
-strategy: rewrite
+  technology: "Angular"
+  version: "22.3.0"
+strategy: "rewrite-directe; découpage documentaire par domaine"
+status: "migration déjà réalisée; tâches de domaine archivées comme références"
 scope: "Front-end uniquement; aucun backend ni base de données"
-report: MIGRATION.md
+reference_commit: "dfc94b1"
+domain_order:
+  - "health-calculations"
+  - "health-state-service"
+  - "health-interface"
+reference_docs:
+  retrospective: "docs/retro-documentation.md"
+  test_plan: "docs/test-plan.md"
+report: "MIGRATION.md"
 verification:
-  install: npm ci
-  build: npm run build
-  tests: npm test -- --watch=false
+  install: "npm ci"
+  build: "npm run build"
+  tests: "npm test -- --watch=false"
   lint: "non configuré"
+excluded_from_this_migration:
+  - "suivi ou modification de consommation de tokens"
+  - "création ou modification de schémas/diagrammes Mermaid"

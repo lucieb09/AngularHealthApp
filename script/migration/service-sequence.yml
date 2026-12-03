@@ -1,0 +1,21 @@
+# Séquence documentaire par domaine — AngularHealthApp
+
+Cette séquence décrit le découpage de référence de la migration consignée au commit `dfc94b1`. Les fiches sont archivées puisque le portage AngularJS vers Angular 22 est déjà réalisé; cette liste n'est pas un run actif.
+
+order:
+  - id: "01-health-calculations"
+    domain: "src/app/domain"
+    status: "ARCHIVÉE — inclus dans le portage réalisé"
+    tests: "src/app/domain/health-calculations.spec.ts"
+  - id: "02-health-state-service"
+    domain: "src/app/services"
+    status: "ARCHIVÉE — inclus dans le portage réalisé"
+    tests: "src/app/services/health-state.service.spec.ts"
+  - id: "03-health-interface"
+    domain: "src/app/app.ts, app.html, app.css"
+    status: "ARCHIVÉE — inclus dans le portage réalisé"
+    tests: "src/app/app.spec.ts"
+  - id: "04-final-validation"
+    domain: "application complète"
+    status: "ARCHIVÉE — résultats historiques dans MIGRATION.md"
+    tests: "docs/test-plan.md"

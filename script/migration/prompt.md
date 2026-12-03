@@ -1,11 +1,11 @@
-# Mission Codex — tâche de migration ciblée
+# Mission Codex — tâche de migration par domaine
 
-Avant d'agir, lire les consignes du dépôt, notamment AGENTS.md s'il existe, script/migration/config.yml, MIGRATION.md et la fiche demandée sous script/migration/tasks/.
+Avant d'agir, lire `AGENTS.md`, `script/migration/config.yml`, `MIGRATION.md`, `docs/retro-documentation.md`, `docs/test-plan.md` et la fiche du domaine concerné sous `script/migration/tasks/`. Vérifier l'état Git et préserver tout changement préexistant.
 
-Traiter uniquement cette fiche et ses critères d'acceptation. Examiner d'abord l'état Git. Ne pas remplacer les changements préexistants. Confirmer versions, commandes et limites dans le dépôt; ne pas inventer de résultats.
+La migration AngularJS 1.2.9 vers Angular 22.3.0 est déjà consignée comme réalisée. Les fiches de domaine sont des références archivées; ne pas les rejouer ni présenter les tâches comme encore à faire. Toute nouvelle migration depuis une baseline antérieure doit avoir une fiche nouvelle, une source réelle et des critères d'acceptation explicites.
 
-Apporter des changements petits et réversibles. Préserver les comportements décrits dans MIGRATION.md, notamment conversions, bornes et formules. Ne pas modifier les règles métier pour faire passer un test. Ne pas introduire ni exposer de secret.
+Pour tout nouveau lot, traiter un seul domaine : calculs (`src/app/domain`), état (`src/app/services`) ou interface (`src/app/app.*`). Suivre l'ordre dans `script/migration/service-sequence.yml` lorsqu'il s'applique. Comparer les comportements du cahier de tests avant/après; conserver valeurs initiales, bornes, formules, conversions, arrondis et messages. Ajouter ou adapter des tests dans Vitest existant pour tout changement correspondant. Ne pas inventer les règles métier manquantes; consigner les inconnues et contrôles non exécutés.
 
-Mettre à jour MIGRATION.md avec les fichiers touchés, les commandes réellement exécutées et leurs résultats, les contrôles non exécutés, les limites et les décisions requises. Distinguer un build réussi d'une validation fonctionnelle complète.
+Ne pas créer, modifier ou estimer de relevés de consommation de tokens. Ne pas créer ni modifier de schéma ou diagramme Mermaid. Ne pas modifier les fichiers/livrables de `outputs/` dans une tâche documentaire. Ne pas committer, pousser ou déployer sans demande explicite.
 
-À la fin, résumer le diff et les vérifications. Ne pas créer de commit ni pousser automatiquement; le développeur relit puis prépare explicitement les seuls fichiers de la tâche avant de lancer script/migration/complete-task.ps1 -TaskId <id>.
+Mettre à jour `MIGRATION.md`, `docs/retro-documentation.md` et `docs/test-plan.md` seulement selon les preuves réellement observées. À la fin, résumer les fichiers et commandes utilisés, leurs codes retour et leurs limites. Un build ou des tests unitaires verts ne constituent pas une recette métier.

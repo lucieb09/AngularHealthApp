@@ -1,19 +1,12 @@
 # Outils de migration — AngularHealthApp
 
-Ce dossier reprend le processus du projet de référence en l'adaptant à AngularHealthApp. Il réunit configuration, consignes, fiche et scripts.
+Ce répertoire contient la configuration, les prompts et les fiches documentant le portage AngularJS 1.2.9 vers Angular 22.3.0. Le portage est déjà réalisé; les fiches de `tasks/` et `service-sequence.yml` sont archivées et organisées par domaine : calculs, service d'état, interface, validation finale.
 
-- config.yml : versions, stratégie et commandes du projet.
-- prompt.md : consigne commune pour une tâche.
-- tasks/00-angularjs-to-angular22.md : fiche historique archivée.
-- verify.ps1 : installation reproductible, build et tests.
-- complete-task.ps1 : contrôle les changements préparés, puis commit et push après confirmation.
+- `config.yml` fixe versions, périmètre, ordre des domaines et contrôles.
+- `prompt.md` donne les consignes pour les tâches futures par domaine.
+- `tasks/README.md` liste les fiches archivées et la procédure pour un nouveau lot.
+- `verify.ps1` exécute installation, build et tests; il n'a pas été lancé pendant la création de ces documents.
+- `complete-task.ps1` commit et pousse après confirmation explicite; ne pas l'utiliser sans instruction du développeur.
+- `docs/retro-documentation.md` et `docs/test-plan.md` décrivent le comportement et les preuves de référence.
 
-La migration AngularJS 1.2.9 vers Angular 22.3.0 est déjà réalisée. Pour un nouveau lot, ajouter une fiche tasks/<id>.md avec « Statut : À FAIRE », créer la branche codex/migration/<id>, lancer les vérifications, puis préparer explicitement les seuls fichiers concernés.
-
-Depuis la racine du dépôt, sous PowerShell :
-    ./script/migration/verify.ps1
-    git switch -c codex/migration/<id>
-    # Après revue et git add explicite :
-    ./script/migration/complete-task.ps1 -TaskId <id>
-
-Le script de commit demande confirmation et pousse vers origin. Il ne fusionne pas et ne crée pas de pull request. Les commandes et l'historique figurent dans MIGRATION.md. Les scripts n'ont pas été exécutés pendant leur création.
+Aucun suivi de consommation de tokens ni schéma/diagramme Mermaid n'est créé ou modifié par ce kit.
